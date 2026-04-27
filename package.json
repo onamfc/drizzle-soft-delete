@@ -1,0 +1,72 @@
+{
+  "name": "drizzle-soft-delete",
+  "version": "0.1.0",
+  "description": "Type-safe soft-delete helpers for Drizzle ORM. Filters, mutations, and conventions in ~150 lines.",
+  "license": "MIT",
+  "author": "onamfc <8187699+onamfc@users.noreply.github.com>",
+  "homepage": "https://github.com/onamfc/drizzle-soft-delete#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onamfc/drizzle-soft-delete.git"
+  },
+  "bugs": {
+    "url": "https://github.com/onamfc/drizzle-soft-delete/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "drizzle",
+    "drizzle-orm",
+    "soft-delete",
+    "soft-deletes",
+    "paranoid",
+    "postgres",
+    "mysql",
+    "sqlite",
+    "orm",
+    "typescript"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src tests",
+    "clean": "rm -rf dist .tsbuildinfo",
+    "prepublishOnly": "pnpm clean && pnpm build && pnpm test"
+  },
+  "peerDependencies": {
+    "drizzle-orm": ">=0.30.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "better-sqlite3": "^11.7.0",
+    "drizzle-orm": "^0.36.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild"
+    ]
+  }
+}
